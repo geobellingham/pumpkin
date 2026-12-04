@@ -270,12 +270,26 @@ def _hf_get(path, token=None, timeout=30):
 
 
 def hf_search(query, token=None, limit=30):
-    q = urllib.parse.urlencode({"search": query, "filter": "gguf", "sort": "downloads", "direction": "-1",
-                                "limit": limit})
-    items = _hf_get(f"/api/models?{q}", token)
-    return [{"repo": it.get("id") or it.get("modelId"), "downloads": it.get("downloads", 0),
-             "likes": it.get("likes", 0), "updated": it.get("lastModified"), "gated": it.get("gated", False)}
-            for it in items if it.get("id") or it.get("modelId")]
+    """Matches sorted by downloads, plus the newest ones: a model released today has almost no downloads yet and
+    would never reach the top of the first list."""
+    rows, seen = [], set()
+    for sort in ("downloads", "lastModified"):
+        q = urllib.parse.urlencode({"search": query, "filter": "gguf", "sort": sort, "direction": "-1",
+                                    "limit": limit})
+        try:
+            items = _hf_get(f"/api/models?{q}", token)
+        except Exception:
+            if rows:
+                break
+            raise
+        for it in items:
+            repo = it.get("id") or it.get("modelId")
+            if not repo or repo in seen:
+                continue
+            seen.add(repo)
+            rows.append({"repo": repo, "downloads": it.get("downloads", 0), "likes": it.get("likes", 0),
+                         "updated": it.get("lastModified"), "gated": it.get("gated", False)})
+    return rows
 
 
 def looks_moe(name):
