@@ -216,10 +216,19 @@ home folder until you delete it yourself.
 
 **Linux and Mac**
 
+Remove the program and keep your settings:
+
 ```bash
-~/.local/share/pumpkin/app/uninstall.sh            # removes the program, keeps your settings
-~/.local/share/pumpkin/app/uninstall.sh --purge    # also removes settings and the downloaded llama.cpp
+~/.local/share/pumpkin/app/uninstall.sh
 ```
+
+Or remove the settings and the downloaded llama.cpp too:
+
+```bash
+~/.local/share/pumpkin/app/uninstall.sh --purge
+```
+
+Run one of them, not both: the script deletes itself.
 
 **Windows** (PowerShell), or *Apps > Installed apps > Pumpkin > Uninstall*:
 
