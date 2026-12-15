@@ -176,8 +176,12 @@ Run `pumpkin --version` and `which -a pumpkin`. An old copy started by hand or a
 shell can keep the old one running: close it, open a new terminal, and run the install command again.
 
 **How do I remove it?**
-Linux and Mac: `~/.local/share/pumpkin/app/uninstall.sh`. Windows: *Apps > Installed apps > Pumpkin > Uninstall*.
-Your models, files and reports stay in `~/Pumpkin` (Windows: `%USERPROFILE%\Pumpkin`) until you delete them.
+Linux and Mac: `~/.local/share/pumpkin/app/uninstall.sh` (add `--purge` to remove the settings too).
+Windows: *Apps > Installed apps > Pumpkin > Uninstall*, or in PowerShell
+`powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\Pumpkin\uninstall.ps1"`.
+Android: long-press the icon, *App info > Uninstall* (this deletes the models stored in the app).
+Your models, files and reports stay in `~/Pumpkin` (Windows: `%USERPROFILE%\Pumpkin`) until you delete that
+folder. The [README](../README.md#uninstall) has the details.
 
 **Can I keep the models on another drive?**
 Yes. The first start asks where Pumpkin keeps its files, and *Settings > Folders* changes it later.

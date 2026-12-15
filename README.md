@@ -167,7 +167,7 @@ Optional extras:
 | Phone access from anywhere | [Tailscale](https://tailscale.com/download) on the computer and the phone |
 | Running at login, so schedules work with the window closed | Settings > *Start Pumpkin when I log in*, or `pumpkin service install` |
 
-To remove it, run `~/.local/share/pumpkin/app/uninstall.sh`. Your models and reports stay in `~/Pumpkin`.
+To remove it, see [Uninstall](#uninstall). Your models and reports stay in `~/Pumpkin`.
 
 ## Windows (beta)
 
@@ -190,8 +190,7 @@ the desktop and *Apps > Installed apps*.
   Linux containers (its default). Without it, command tools stay off and the rest works.
 - **Starting at sign-in:** Settings > *Start Pumpkin when I log in*.
 - **Updating:** Settings > Update, or run the install line again.
-- **Removing:** *Apps > Installed apps > Pumpkin > Uninstall*. Your models and files stay in
-  `%USERPROFILE%\Pumpkin`.
+- **Removing:** see [Uninstall](#uninstall). Your models and files stay in `%USERPROFILE%\Pumpkin`.
 
 Windows on ARM runs the x64 build through Windows' emulation, which works but is slower.
 
@@ -209,6 +208,33 @@ with Android 8 or newer.
 - Not on the phone: running commands (there is no sandbox), web search, and voice input.
 
 To use Pumpkin on your computer from your phone instead, see the next section.
+
+## Uninstall
+
+Removing Pumpkin never touches your models, files and reports: they stay in the `Pumpkin` folder in your
+home folder until you delete it yourself.
+
+**Linux and Mac**
+
+```bash
+~/.local/share/pumpkin/app/uninstall.sh            # removes the program, keeps your settings
+~/.local/share/pumpkin/app/uninstall.sh --purge    # also removes settings and the downloaded llama.cpp
+```
+
+**Windows** (PowerShell), or *Apps > Installed apps > Pumpkin > Uninstall*:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\Pumpkin\uninstall.ps1"
+```
+
+To remove the settings and the downloaded llama.cpp too, run this first in the same window:
+`$env:PUMPKIN_PURGE = '1'`
+
+**Android:** long-press the Pumpkin icon, tap *App info > Uninstall*. This also deletes the models and chats
+stored inside the app, so copy out anything you want first.
+
+To delete everything else, remove the `Pumpkin` folder (`~/Pumpkin` on Linux and Mac,
+`%USERPROFILE%\Pumpkin` on Windows).
 
 ## Using it from your phone
 
